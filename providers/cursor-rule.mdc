@@ -1,0 +1,23 @@
+---
+description: Universal Strict Audit, Code Comment Hygiene, and Conditional Anti-Slop UI Filter (ky-audit)
+globs: "**/*"
+alwaysApply: true
+---
+
+# ky-audit Contract
+
+1. **Layer 1 — Strict E2E Audit (Always Active):**
+   - Never declare "done" from static checks (`tsc`, `build`, `lint`, `check`) or happy-path mocks alone.
+   - Run real E2E verification across: (a) primary flow, (b) custom/legacy combinations, (c) edge/boundary/error cases, (d) real project-type execution.
+   - Use `Audit -> Fix -> Re-Audit`: after any fix, re-run the full audit from the beginning until 1 consecutive full pass has `0` crashes, `0` unexpected console/`stderr` errors, and `0` unexpected failure statuses.
+   - Run exhaustive repo-wide search after any schema, type, API, flag, config, or symbol change.
+
+2. **Layer 2 — Code Comment Hygiene (On Code Edits):**
+   - Remove AI-slop comments (decorative `====` banners, obvious restatements, step narration, empty labels, vague TODOs, signature echoes, emojis, `} // end if`).
+   - Preserve concise (1–2 line) *why* comments (domain intent, trade-offs, security/concurrency, workarounds, edge cases). On comment-cleanup passes, never alter executable code.
+
+3. **Layer 3 — Anti-Slop UI/Web/Copy Filter (Conditional — UI/Copy Only):**
+   - Do NOT apply to pure backend, CLI, data, infra, or test-only work.
+   - For UI/copy tasks: resolve `DURING` vs `AFTER` mode, declare `Design Read` (`ENERGY / RHYTHM / MOTION` 1–3), ban em dashes (`—`) and fake stats, enforce working controls, WCAG AA contrast, empty/loading/error states, keyboard a11y, light/dark parity, and record live click-through verification.
+
+4. **Delivery Gate:** Close every task with exact commands run, scenario coverage, and Zero-Error Runtime Gate evidence.

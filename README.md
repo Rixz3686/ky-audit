@@ -1,0 +1,139 @@
+# ky-audit
+
+Universal AI agent skill enforcing strict end-to-end verification, clean code comments, and conditional anti-slop UI/copy rules across all major coding agents.
+
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Standard: Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills-black.svg)](https://agentskills.io)
+[![Providers: Universal](https://img.shields.io/badge/Providers-Universal-2ea44f.svg)](#provider-by-provider-setup)
+
+[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
+
+---
+
+## English
+
+`ky-audit` is a provider-agnostic AI agent skill built on the [Agent Skills Open Standard](https://agentskills.io). It prevents agents from claiming completion based on static builds alone, removes AI-slop comments, and enforces a strict UI/copy quality filter when frontend or user-facing text is involved.
+
+### Three-Layer Contract
+
+| Layer | Scope | Activation | What It Enforces |
+|---|---|---|---|
+| **Layer 1** | Strict E2E Audit & Self-Check | **Always Active** | Prohibits static-only passes (`tsc`, `build`, `lint` alone), enforces an `Audit -> Fix -> Re-Audit` loop until 1 consecutive clean pass, 4-dimension verification matrix, `0` runtime errors gate, and repo-wide grep sync |
+| **Layer 2** | Anti-Slop Code Comment Hygiene | **Active on Code Edits** | Removes decorative banners, obvious restatements, step narration, vague TODOs, signature echoes, and emojis; preserves concise *why* comments |
+| **Layer 3** | Anti-Slop UI, Web & Copy Filter | **Conditional (UI/Copy Only)** | `DURING` vs `AFTER` mode, Craftsmanship Standards (`C-1` to `C-5`), Hard/Purpose/Quality rules (`R-01` to `R-40`), `Design Read` dials (`ENERGY / RHYTHM / MOTION`), and `R-35` live click-through evidence |
+
+> **Token-Saving Progressive Disclosure:** `skills/ky-audit/SKILL.md` stays lean (<85 lines). Layer 3 (`references/layer-3-ui-antislop.md`) is loaded **only** when UI, web pages, or user-facing copy are touched. Pure backend, CLI, data, and infrastructure tasks skip Layer 3 completely.
+
+### Quick Install
+
+**Universal (Agent Skills CLI):**
+```bash
+npx skills add Rixz3686/ky-audit
+```
+
+**Antigravity Native Plugin:**
+```bash
+agy plugin install https://github.com/Rixz3686/ky-audit
+```
+
+**Local Clone:**
+```bash
+git clone https://github.com/Rixz3686/ky-audit.git
+npx skills add ./ky-audit
+```
+
+### Provider-by-Provider Setup
+
+Copy `skills/ky-audit/` into your provider's skill directory:
+
+| Provider | Global Skill Path | Project Skill Path |
+|---|---|---|
+| **Claude Code** | `~/.claude/skills/ky-audit/` | `.claude/skills/ky-audit/` |
+| **Antigravity** | `~/.agents/skills/ky-audit/` (or `~/.gemini/config/skills/ky-audit/`) | `.agents/skills/ky-audit/` (or `.agent/skills/ky-audit/`) |
+| **OpenAI Codex** | `~/.codex/skills/ky-audit/` | `.codex/skills/ky-audit/` |
+| **OpenCode** | `~/.config/opencode/skills/ky-audit/` | `.opencode/skills/ky-audit/` |
+| **Gemini CLI** | `~/.gemini/skills/ky-audit/` | `.gemini/skills/ky-audit/` |
+| **Cursor** | `~/.cursor/skills/ky-audit/` | `.cursor/skills/ky-audit/` |
+| **Windsurf** | `~/.codeium/windsurf/skills/ky-audit/` | `.windsurf/skills/ky-audit/` |
+
+#### Drop-In Instruction Adapters (`providers/`)
+
+For agents or CI workflows that load project rule files directly:
+- **Codex / OpenCode / Antigravity / Universal:** Copy `providers/AGENTS.md` to your repo root as `AGENTS.md`.
+- **Claude Code:** Copy or append `providers/CLAUDE.md` to your repo root as `CLAUDE.md`.
+- **Cursor:** Copy `providers/cursor-rule.mdc` to `.cursor/rules/ky-audit.mdc`.
+- **GitHub Copilot:** Copy `providers/copilot-instructions.md` to `.github/copilot-instructions.md`.
+- **Cline / Roo Code:** Copy `providers/AGENTS.md` into `.clinerules` or `.roo/rules/ky-audit.md`.
+
+### How to Use
+
+1. **Automatic trigger:** Start a new session. Your agent discovers `ky-audit` whenever you implement, refactor, fix bugs, review code, or build UI.
+2. **Explicit prompt (recommended for strict runs):** Mention `ky-audit` directly, e.g. `"Use ky-audit to fix endpoint X and run full E2E verification"`.
+3. **UI / Copy tasks:** On UI tasks, the agent resolves `DURING` (apply rules while building) vs `AFTER` (numbered findings audit first) before editing.
+
+### Repository Layout
+
+```text
+ky-audit/
+├── skills/
+│   └── ky-audit/
+│       ├── SKILL.md                              # Core entrypoint (Layer 1 & 2 + Layer 3 gate)
+│       └── references/
+│           ├── layer-1-e2e-audit.md              # 4-dimension matrix, runtime gate, grep sync
+│           ├── layer-2-comment-hygiene.md        # AI-slop patterns & why-comment rules
+│           ├── layer-3-ui-antislop.md            # Conditional UI/copy rules (C-1..C-5, R-01..R-40)
+│           └── delivery-report-template.md       # Mandatory final report templates
+├── providers/
+│   ├── AGENTS.md                                 # Universal AGENTS.md adapter
+│   ├── CLAUDE.md                                 # Claude Code adapter
+│   ├── cursor-rule.mdc                           # Cursor .mdc rule
+│   └── copilot-instructions.md                   # GitHub Copilot adapter
+├── plugin.json                                   # Antigravity native plugin manifest
+├── LICENSE                                       # GNU GPL v3.0 License
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Bahasa Indonesia
+
+`ky-audit` adalah skill AI agent universal yang kompatibel dengan semua provider berdasarkan [Agent Skills Open Standard](https://agentskills.io). Skill ini mewajibkan verifikasi end-to-end nyata, menjaga komentar kode bersih dari AI slop, dan menerapkan filter kualitas UI/copywriting secara kondisional.
+
+### Kontrak 3-Layer
+
+| Layer | Cakupan | Aktivasi | Aturan yang Ditegakkan |
+|---|---|---|---|
+| **Layer 1** | Audit E2E Ketat & Self-Check | **Selalu Aktif** | Dilarang klaim "done" dari build/typecheck/lint saja, loop `Audit -> Fix -> Re-Audit` sampai 1 pass penuh bersih, matriks verifikasi 4 dimensi, `0` runtime error, dan grep sinkronisasi lintas layer |
+| **Layer 2** | Kebersihan Komentar Kode | **Aktif Saat Edit Kode** | Hapus banner dekoratif, komentar yang mengulang kode, narasi step-by-step, TODO kosong, signature echo, dan emoji; pertahankan komentar *why* yang ringkas (1-2 baris) |
+| **Layer 3** | Filter Anti-Slop UI, Web & Copy | **Kondisional (Khusus UI/Copy)** | Mode `DURING` vs `AFTER`, Craftsmanship Standard (`C-1` hingga `C-5`), aturan `R-01` hingga `R-40`, `Design Read` (`ENERGY / RHYTHM / MOTION`), dan bukti klik langsung `R-35` |
+
+> **Hemat Token (Progressive Disclosure):** `skills/ky-audit/SKILL.md` dibuat ringkas (<85 baris). Layer 3 (`references/layer-3-ui-antislop.md`) **hanya** dimuat jika task menyentuh UI, halaman web, atau copywriting. Tugas backend, CLI, data/ML, atau infra melewati Layer 3 sepenuhnya.
+
+### Instalasi Cepat
+
+**Universal (Agent Skills CLI):**
+```bash
+npx skills add Rixz3686/ky-audit
+```
+
+**Antigravity Native Plugin:**
+```bash
+agy plugin install https://github.com/Rixz3686/ky-audit
+```
+
+**Instalasi Manual / Drop-In Adapter (`providers/`):**
+- **Semua Agent Berbasis `SKILL.md`:** Copy folder `skills/ky-audit/` ke direktori skill provider masing-masing (`~/.agents/skills/ky-audit/`, `~/.claude/skills/ky-audit/`, `~/.codex/skills/ky-audit/`, `~/.config/opencode/skills/ky-audit/`, `~/.gemini/skills/ky-audit/`).
+- **Aturan Project (`AGENTS.md` / `CLAUDE.md` / Cursor / Copilot):** Copy file yang sesuai dari folder `providers/` ke root project Anda.
+
+### Cara Penggunaan
+
+1. **Otomatis:** Mulai sesi baru di agent Anda; `ky-audit` otomatis terdeteksi saat menulis, mengubah, atau mengaudit kode.
+2. **Eksplisit di prompt:** Sebutkan langsung, misalnya: `"Pakai ky-audit, perbaiki endpoint X lalu verifikasi E2E"` atau `"Buat halaman dashboard pakai ky-audit mode DURING"`.
+3. **Untuk UI/Web:** Agent akan menanyakan mode `DURING` (terapkan saat membuat) atau `AFTER` (audit temuan dulu sebelum eksekusi) jika belum ditentukan.
+
+---
+
+## License
+
+GNU GPL v3.0 — see [LICENSE](LICENSE).
