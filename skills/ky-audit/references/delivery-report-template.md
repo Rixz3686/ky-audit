@@ -1,29 +1,31 @@
 ---
 description: Mandatory Final Delivery Gate & Report templates for Layer 1, Layer 2, and Layer 3 evidence.
 metadata:
-  tags: [delivery, report, audit, gate, template]
+  tags: [delivery, report, audit, build, pruning, gate, template]
 ---
 
 # Mandatory Final Delivery Gate & Report
 
-Never close a task with a bare claim like *"Fixed and done."* If any check fails, fix the root cause and re-run the full audit before delivering.
+Never close a task with a bare claim like *"Fixed and done."* If any check fails, fix the root cause and re-run the build and full audit before delivering.
 
 ## Template (Include All Applicable Layers)
 
-### 1. Layer 1 — Strict E2E Audit Evidence (Always Required)
+### 1. Layer 1 — Build, Bug-Fix & Strict E2E Audit Evidence (Always Required)
 ```markdown
 ## Audit Report
-- **Commands Executed:** `<exact build/test/CLI/API/E2E commands>`
+- **Build Verification:** `<exact build command> -> PASS`
+- **Commands Executed:** `<exact test/CLI/API/E2E commands>`
 - **Scenario Coverage:**
   - Primary/default flow: <result>
-  - Custom/legacy combinations: <result>
+  - Custom/legacy combinations (behavior preservation): <result>
   - Edge/boundary cases & artifacts: <result>
   - Cross-layer grep sync: `<grep query> -> 0 stale refs`
-- **Zero-Error Runtime Gate:** `0` crashes, `0` unexpected `stderr`/console errors, `0` unexpected failure statuses on the final consecutive full pass.
+- **Zero-Error Runtime Gate:** `0` crashes, `0` unexpected `stderr`/console errors, `0` unexpected failure statuses on the final consecutive full pass (0 known issues remaining).
 ```
 
-### 2. Layer 2 — Code Comment Hygiene (When Code Was Edited)
+### 2. Layer 2 — Clean Code, Dead-Asset Pruning & Comment Hygiene (When Code Was Edited)
 ```markdown
+- **Clean Code & Pruning:** <complexity/duplication simplified; dead code / unused files / folders / dependencies removed, or "none found"> — verified existing behavior preserved.
 - **Comment Hygiene:** Verified comments explain *why* (not *what*), 0 AI-slop banners/narration/emojis/vague TODOs, concise (1–2 lines max).
 ```
 

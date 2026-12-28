@@ -1,6 +1,6 @@
 # ky-audit
 
-Universal AI agent skill enforcing strict end-to-end verification, clean code comments, and conditional anti-slop UI/copy rules across all major coding agents.
+Universal AI agent skill enforcing strict end-to-end verification, clean-code refactoring, dead-asset pruning, comment hygiene, and conditional anti-slop UI/copy rules across all major coding agents.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Standard: Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills-black.svg)](https://agentskills.io)
@@ -18,11 +18,11 @@ Universal AI agent skill enforcing strict end-to-end verification, clean code co
 
 | Layer | Scope | Activation | What It Enforces |
 |---|---|---|---|
-| **Layer 1** | Strict E2E Audit & Self-Check | **Always Active** | Prohibits static-only passes (`tsc`, `build`, `lint` alone), enforces an `Audit -> Fix -> Re-Audit` loop until 1 consecutive clean pass, 4-dimension verification matrix, `0` runtime errors gate, and repo-wide grep sync |
-| **Layer 2** | Anti-Slop Code Comment Hygiene | **Active on Code Edits** | Removes decorative banners, obvious restatements, step narration, vague TODOs, signature echoes, and emojis; preserves concise *why* comments |
+| **Layer 1** | Strict E2E Audit, Bug-Fix Loop & Build Verification | **Always Active** | Verifies the build (never sufficient alone), preserves existing functionality, identifies & fixes bugs in an `Audit -> Fix -> Re-Audit` loop until 0 known issues remain, 4-dimension verification matrix, `0` runtime errors gate, repo-wide grep sync |
+| **Layer 2** | Clean Code, Dead-Asset Pruning & Comment Hygiene | **Active on Code Edits** | Simplifies unnecessary complexity, safely removes dead code, unused files/folders/dependencies (with pre/post grep & test gate), strips AI-slop comments, and preserves concise *why* comments |
 | **Layer 3** | Anti-Slop UI, Web & Copy Filter | **Conditional (UI/Copy Only)** | `DURING` vs `AFTER` mode, Craftsmanship Standards (`C-1` to `C-5`), Hard/Purpose/Quality rules (`R-01` to `R-40`), `Design Read` dials (`ENERGY / RHYTHM / MOTION`), and `R-35` live click-through evidence |
 
-> **Token-Saving Progressive Disclosure:** `skills/ky-audit/SKILL.md` stays lean (<85 lines). Layer 3 (`references/layer-3-ui-antislop.md`) is loaded **only** when UI, web pages, or user-facing copy are touched. Pure backend, CLI, data, and infrastructure tasks skip Layer 3 completely.
+> **Token-Saving Progressive Disclosure:** `skills/ky-audit/SKILL.md` stays lean (<100 lines). Layer 3 (`references/layer-3-ui-antislop.md`) is loaded **only** when UI, web pages, or user-facing copy are touched. Pure backend, CLI, data, and infrastructure tasks skip Layer 3 completely.
 
 ### Quick Install
 
@@ -79,8 +79,8 @@ ky-audit/
 │   └── ky-audit/
 │       ├── SKILL.md                              # Core entrypoint (Layer 1 & 2 + Layer 3 gate)
 │       └── references/
-│           ├── layer-1-e2e-audit.md              # 4-dimension matrix, runtime gate, grep sync
-│           ├── layer-2-comment-hygiene.md        # AI-slop patterns & why-comment rules
+│           ├── layer-1-e2e-audit.md              # Build gate, bug-fix loop, 4-dimension matrix, grep sync
+│           ├── layer-2-clean-code-hygiene.md     # Clean code, dead-asset pruning, comment hygiene
 │           ├── layer-3-ui-antislop.md            # Conditional UI/copy rules (C-1..C-5, R-01..R-40)
 │           └── delivery-report-template.md       # Mandatory final report templates
 ├── providers/
@@ -104,11 +104,11 @@ ky-audit/
 
 | Layer | Cakupan | Aktivasi | Aturan yang Ditegakkan |
 |---|---|---|---|
-| **Layer 1** | Audit E2E Ketat & Self-Check | **Selalu Aktif** | Dilarang klaim "done" dari build/typecheck/lint saja, loop `Audit -> Fix -> Re-Audit` sampai 1 pass penuh bersih, matriks verifikasi 4 dimensi, `0` runtime error, dan grep sinkronisasi lintas layer |
-| **Layer 2** | Kebersihan Komentar Kode | **Aktif Saat Edit Kode** | Hapus banner dekoratif, komentar yang mengulang kode, narasi step-by-step, TODO kosong, signature echo, dan emoji; pertahankan komentar *why* yang ringkas (1-2 baris) |
+| **Layer 1** | Audit E2E Ketat, Loop Bug-Fix & Verifikasi Build | **Selalu Aktif** | Verifikasi build (bukan bukti tunggal), jaga perilaku lama tetap utuh, identifikasi & perbaiki bug lewat loop `Audit -> Fix -> Re-Audit` sampai 0 masalah tersisa, matriks 4 dimensi, `0` runtime error, dan grep sinkronisasi |
+| **Layer 2** | Clean Code, Pemangkasan Aset Mati & Kebersihan Komentar | **Aktif Saat Edit Kode** | Sederhanakan kompleksitas berlebih, hapus dead code, file/folder/dependency tak terpakai (dengan grep & verifikasi ulang), bersihkan komentar AI-slop, pertahankan komentar *why* yang ringkas |
 | **Layer 3** | Filter Anti-Slop UI, Web & Copy | **Kondisional (Khusus UI/Copy)** | Mode `DURING` vs `AFTER`, Craftsmanship Standard (`C-1` hingga `C-5`), aturan `R-01` hingga `R-40`, `Design Read` (`ENERGY / RHYTHM / MOTION`), dan bukti klik langsung `R-35` |
 
-> **Hemat Token (Progressive Disclosure):** `skills/ky-audit/SKILL.md` dibuat ringkas (<85 baris). Layer 3 (`references/layer-3-ui-antislop.md`) **hanya** dimuat jika task menyentuh UI, halaman web, atau copywriting. Tugas backend, CLI, data/ML, atau infra melewati Layer 3 sepenuhnya.
+> **Hemat Token (Progressive Disclosure):** `skills/ky-audit/SKILL.md` dibuat ringkas (<100 baris). Layer 3 (`references/layer-3-ui-antislop.md`) **hanya** dimuat jika task menyentuh UI, halaman web, atau copywriting. Tugas backend, CLI, data/ML, atau infra melewati Layer 3 sepenuhnya.
 
 ### Instalasi Cepat
 

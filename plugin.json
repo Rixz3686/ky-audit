@@ -1,5 +1,5 @@
 {
   "name": "ky-audit",
-  "description": "Universal AI agent skill enforcing strict E2E verification, clean code comments, and conditional anti-slop UI/copy rules.",
+  "description": "Universal AI agent skill enforcing strict E2E verification, clean-code refactoring, dead-asset pruning, comment hygiene, and conditional anti-slop UI/copy rules.",
   "repository": "https://github.com/Rixz3686/ky-audit"
 }

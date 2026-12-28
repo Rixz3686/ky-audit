@@ -1,24 +1,25 @@
 ---
-description: Layer 1 Strict E2E Audit & Self-Check reference — Adaptive Verification Matrix, Zero-Error Runtime Gate, Cross-Layer Grep, and Anti-Rationalization rules.
+description: Layer 1 Strict E2E Audit, Bug-Fix Loop & Build Verification reference — Behavior Preservation, Adaptive Verification Matrix, Zero-Error Runtime Gate, Cross-Layer Grep, and Anti-Rationalization rules.
 metadata:
-  tags: [audit, e2e, verification, runtime-gate, grep, anti-rationalization]
+  tags: [audit, e2e, verification, build, bugfix, runtime-gate, grep, anti-rationalization]
 ---
 
-# Layer 1: Universal Strict Audit & Self-Check
+# Layer 1: Universal Strict Audit, Bug-Fix Loop & Build Verification
 
-## 1. Prohibition on Static-Only Pass
+## 1. Build Verification & Prohibition on Static-Only Pass
 
-- **STRICTLY PROHIBITED** from declaring a task "done", "all passed", or "ready" solely because static checks, linters, typechecks, compilation, builds, or happy-path unit tests succeed (e.g., `tsc --noEmit`, `go build`, `cargo check`, partial `pytest`, `vite build`, `terraform validate`).
+- **Verify the Build:** Always run and verify the project's full build command (`tsc`, `go build`, `cargo build`, `vite build`, `docker build`, etc.) after changes and report the result.
+- **STRICTLY PROHIBITED** from declaring a task "done", "all passed", or "ready" solely because static checks, linters, typechecks, compilation, builds, or happy-path unit tests succeed.
 - A successful build is only a **minimum prerequisite**, not proof that the system behaves correctly functionally or integratively.
 
-## 2. Iterative Audit Cycle (`Audit -> Fix -> Re-Audit`)
+## 2. Behavior Preservation & Iterative Bug-Fix Loop (`Audit -> Fix -> Re-Audit`)
 
-Before reporting a task as complete to the user, execute this cycle iteratively:
+Every refactor, cleanup, or bugfix must **preserve existing functionality** and public contracts (zero regressions). Before reporting a task as complete, execute this cycle iteratively:
 
-1. **Full Audit:** Run the entire real-world verification matrix relevant to the changes.
-2. **Identify & Fix Root Causes:** If any failure, critical warning, or unexpected behavior is found—no matter how small—fix the root cause (never patch symptoms or skip/weaken assertions).
-3. **Comprehensive Re-Audit:** After applying fixes, **always re-run the full audit from the beginning** (not just the newly modified part) to guarantee zero regressions.
-4. **Exit Criteria:** Terminate only when **one complete, consecutive full-audit pass is 100% clean** with zero errors or anomalies.
+1. **Full Audit:** Run the build and the entire real-world verification matrix relevant to the changes.
+2. **Identify & Fix Bugs (Root Causes):** Actively hunt for bugs, regressions, edge-case failures, and critical warnings. Fix the root cause (never patch symptoms or skip/weaken assertions).
+3. **Repeat Testing Until Clean:** After applying fixes, **always re-run the build and full audit from the beginning** (not just the newly modified part) to guarantee zero regressions.
+4. **Exit Criteria:** Terminate only when **no known issues remain** and **one complete, consecutive full-audit pass is 100% clean**.
 
 ## 3. Adaptive Verification Matrix (4 Mandatory Dimensions)
 
@@ -45,21 +46,21 @@ Throughout the entire real-world verification process, all three gates must hold
 
 ## 5. Cross-Layer Synchronization & Exhaustive Grep
 
-Whenever adding, renaming, modifying, or removing data schemas, types, API contracts, parameters/flags, environment variables, configurations, or module/function names, perform an exhaustive repository-wide search (`grep` / `ripgrep`) to ensure:
+Whenever adding, renaming, modifying, or removing data schemas, types, API contracts, parameters/flags, environment variables, configurations, files, or module/function names, perform an exhaustive repository-wide search (`grep` / `ripgrep`) to ensure:
 
 - No stale or legacy references remain.
 - No mismatches exist across layers or modules (e.g., producer vs. consumer, schema vs. validator, logic vs. config/docs).
-- No dead code or broken references are left behind.
+- No dead code, unused imports, or broken references are left behind.
 
 ## 6. Anti-Rationalization & Red Flags
 
 | Excuse | Reality |
 |---|---|
 | "Static build / typecheck passed" | Types and builds do not execute runtime logic or integration boundaries. |
-| "Only a minor tweak after the last test" | Any code change invalidates prior test passes; re-run the full audit from start. |
+| "Only a minor refactor / file deletion" | Refactoring and pruning break dynamic imports or contracts. Re-run build + full audit. |
 | "Happy-path unit tests are enough" | Bugs live in boundary inputs, backward-compat flags, and real I/O. |
-| "Console had a warning/error, but the UI/output looked fine" | Violates the Zero-Error Runtime Gate (`0` unexpected error logs). |
-| "I didn't touch other files, no need to grep" | Renaming contracts or flags breaks downstream consumers silently. |
+| "Console had a warning/error, but output looked fine" | Violates the Zero-Error Runtime Gate (`0` unexpected error logs). |
+| "I didn't touch other files, no need to grep" | Renaming or removing contracts, files, or deps breaks downstream consumers silently. |
 
 **Red Flags — STOP and Re-Audit:**
 - Declaring "all tests passed" when only a filtered subset ran.
