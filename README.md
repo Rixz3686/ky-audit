@@ -1,6 +1,6 @@
 # ky-audit
 
-Universal AI agent skill enforcing strict end-to-end verification, clean-code refactoring, dead-asset pruning, comment hygiene, and conditional anti-slop UI/copy rules across all major coding agents.
+Universal AI agent skill enforcing pre-flight architecture mapping, boundary-safe clean-code refactoring, 8-vector dead-asset pruning, full-stack E2E verification, and conditional anti-slop UI/copy rules across all major coding agents.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Standard: Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills-black.svg)](https://agentskills.io)
@@ -18,8 +18,8 @@ Universal AI agent skill enforcing strict end-to-end verification, clean-code re
 
 | Layer | Scope | Activation | What It Enforces |
 |---|---|---|---|
-| **Layer 1** | Strict E2E Audit, Bug-Fix Loop & Build Verification | **Always Active** | Verifies the build (never sufficient alone), preserves existing functionality, identifies & fixes bugs in an `Audit -> Fix -> Re-Audit` loop until 0 known issues remain, 4-dimension verification matrix, `0` runtime errors gate, repo-wide grep sync |
-| **Layer 2** | Clean Code, Dead-Asset Pruning & Comment Hygiene | **Active on Code Edits** | Simplifies unnecessary complexity, safely removes dead code, unused files/folders/dependencies (with pre/post grep & test gate), strips AI-slop comments, and preserves concise *why* comments |
+| **Layer 1** | Architecture Mapping, E2E Audit & Build Gate | **Always Active** | Maps repo topology (monorepo/microservices/hexagonal/MVC/IPC/FFI), entry points, & boundaries before any edit; runs all stack checks (`typecheck`, `lint`, `unit/integration/e2e`, `full build`); fixes bugs without altering contracts until 0 issues remain |
+| **Layer 2** | Boundary-Safe Clean Code, 8-Vector Pruning & Comment Hygiene | **Active on Code Edits** | Refactors strictly within architectural boundaries; removes dead code, unused files/folders/deps only after checking static/dynamic imports, reflection, DI, routing, build scripts, CI/CD, & IPC/FFI; strips AI-slop comments |
 | **Layer 3** | Anti-Slop UI, Web & Copy Filter | **Conditional (UI/Copy Only)** | `DURING` vs `AFTER` mode, Craftsmanship Standards (`C-1` to `C-5`), Hard/Purpose/Quality rules (`R-01` to `R-40`), `Design Read` dials (`ENERGY / RHYTHM / MOTION`), and `R-35` live click-through evidence |
 
 > **Token-Saving Progressive Disclosure:** `skills/ky-audit/SKILL.md` stays lean (<100 lines). Layer 3 (`references/layer-3-ui-antislop.md`) is loaded **only** when UI, web pages, or user-facing copy are touched. Pure backend, CLI, data, and infrastructure tasks skip Layer 3 completely.
@@ -104,8 +104,8 @@ ky-audit/
 
 | Layer | Cakupan | Aktivasi | Aturan yang Ditegakkan |
 |---|---|---|---|
-| **Layer 1** | Audit E2E Ketat, Loop Bug-Fix & Verifikasi Build | **Selalu Aktif** | Verifikasi build (bukan bukti tunggal), jaga perilaku lama tetap utuh, identifikasi & perbaiki bug lewat loop `Audit -> Fix -> Re-Audit` sampai 0 masalah tersisa, matriks 4 dimensi, `0` runtime error, dan grep sinkronisasi |
-| **Layer 2** | Clean Code, Pemangkasan Aset Mati & Kebersihan Komentar | **Aktif Saat Edit Kode** | Sederhanakan kompleksitas berlebih, hapus dead code, file/folder/dependency tak terpakai (dengan grep & verifikasi ulang), bersihkan komentar AI-slop, pertahankan komentar *why* yang ringkas |
+| **Layer 1** | Pemetaan Arsitektur, Audit E2E & Gate Build | **Selalu Aktif** | Petakan topologi repo (monorepo/microservice/hexagonal/MVC/IPC/FFI), entry point, & boundary sebelum edit; jalankan semua cek stack (`typecheck`, `lint`, `unit/integration/e2e`, `full build`); perbaiki bug tanpa mengubah kontrak sampai 0 masalah tersisa |
+| **Layer 2** | Clean Code Aman-Boundary, Pruning 8-Vektor & Komentar | **Aktif Saat Edit Kode** | Refactor ketat mengikuti boundary arsitektur; hapus dead code, file/folder/dependency tak terpakai setelah cek static/dynamic import, refleksi, DI, routing, build script, CI/CD, & IPC/FFI; bersihkan komentar AI-slop |
 | **Layer 3** | Filter Anti-Slop UI, Web & Copy | **Kondisional (Khusus UI/Copy)** | Mode `DURING` vs `AFTER`, Craftsmanship Standard (`C-1` hingga `C-5`), aturan `R-01` hingga `R-40`, `Design Read` (`ENERGY / RHYTHM / MOTION`), dan bukti klik langsung `R-35` |
 
 > **Hemat Token (Progressive Disclosure):** `skills/ky-audit/SKILL.md` dibuat ringkas (<100 baris). Layer 3 (`references/layer-3-ui-antislop.md`) **hanya** dimuat jika task menyentuh UI, halaman web, atau copywriting. Tugas backend, CLI, data/ML, atau infra melewati Layer 3 sepenuhnya.

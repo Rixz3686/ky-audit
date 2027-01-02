@@ -1,20 +1,19 @@
-# Universal Strict Audit, Clean Code & Anti-Slop Contract (`ky-audit`)
+# Universal Strict Audit, Architecture & Anti-Slop Contract (`ky-audit`)
 
 Follow this three-layer contract on every programming task:
 
-1. **Layer 1 — Strict E2E Audit, Bug-Fix Loop & Build Verification (Always Active):**
-   - **Verify the build**, but **never claim pass from static checks alone** (`tsc`, `go build`, `cargo check`, `vite build`, partial unit tests). Build is a minimum prerequisite, not runtime proof.
-   - **Preserve Existing Functionality:** Every refactor, cleanup, or bugfix must preserve existing behavior and public contracts (zero regressions).
-   - **Audit -> Fix -> Re-Audit Loop:** Identify and fix bugs at the root cause, then repeat full testing across (a) primary/default flow, (b) custom/backward-compatible combinations, (c) edge/boundary/cold-start/error cases, and (d) real execution for the project type until **0 known issues remain** and **1 consecutive full pass is 100% clean**.
-   - **Zero-Error Runtime Gate & Cross-Layer Sync:** `0` crashes/panics, `0` unexpected error logs (`console`/`stderr`), `0` unexpected failure statuses; run repo-wide `grep`/`ripgrep` after any schema/type/API/flag/config/symbol/file change.
+1. **Layer 1 — Pre-Flight Architecture Mapping, Bug-Fix Loop & Full-Stack Gate (Always Active):**
+   - **Map First (Before Any Edit):** Inspect the entire repository to map architecture/topology (monorepos, microservices, monoliths, layered/clean/hexagonal, MVC/MVVM, event-driven, CLI/libraries, IPC/FFI bridges), tech stack, conventions, entry points, build systems, package managers, configs, and architectural boundaries.
+   - **Full-Stack Verification:** Run **all** relevant checks for the detected stack (`typecheck`, `lint`, `unit`/`integration`/`e2e` tests, `full build`). Never claim pass from static checks or happy-path mocks alone.
+   - **Behavior Preservation & Iterative Bug-Fix Loop:** Identify and fix bugs without altering existing behavior or public contracts; repeat full verification across primary, custom/legacy, edge/boundary, and real runtime flows until **0 known issues remain** (`0` crashes, `0` unexpected `stderr`/console errors, `0` unexpected failure statuses).
 
-2. **Layer 2 — Clean Code, Dead-Asset Pruning & Comment Hygiene (Active on Code Edits):**
-   - **Clean Code & Pruning:** Simplify unnecessary complexity/duplication; remove dead code, unused imports/symbols, unused files, obsolete folders, and unused dependencies. Before deleting any file/folder/dep, run repo-wide `grep` (including configs, scripts, dynamic imports); after deleting, re-verify the build and full Layer 1 suite.
-   - **Comment Hygiene:** Remove AI slop (decorative banners, obvious restatements, step-by-step narration, empty labels, vague TODOs, signature-echo docstrings, emojis, closing markers). Preserve concise (1–2 line) *why* comments. On dedicated comment-cleanup passes, modify *only* comments—never executable code.
+2. **Layer 2 — Boundary-Respecting Clean Code, 8-Vector Pruning & Comment Hygiene (Active on Code Edits):**
+   - **Clean Code & Pruning:** Refactor while **strictly respecting existing architectural boundaries and design patterns**. Remove unnecessary complexity, dead code, unused imports/symbols, unused files, obsolete folders, and unused dependencies **only after** verifying zero references across: static imports, dynamic imports, reflection, DI, routing tables, build scripts, CI/CD workflows, and IPC/FFI bridges. Re-run Layer 1 checks after pruning.
+   - **Comment Hygiene:** Remove AI slop (decorative banners, obvious restatements, step narration, empty labels, vague TODOs, signature echoes, emojis, closing markers). Preserve concise (1–2 line) *why* comments. On dedicated comment-cleanup passes, modify *only* comments.
 
 3. **Layer 3 — Anti-Slop UI, Web & Copy Filter (Conditional):**
    - **Skip entirely** for pure backend, CLI, data/ML, infra, or test-only work.
-   - When UI, web pages, or user-facing copy are touched, load `skills/ky-audit/references/layer-3-ui-antislop.md` (if installed), resolve `DURING` vs `AFTER` mode first, declare a one-line `Design Read` (`ENERGY <1-3> / RHYTHM <1-3> / MOTION <1-3>`), and enforce `C-1`–`C-5` and `R-01`–`R-40`.
+   - When UI, web pages, or user-facing copy are touched, load `skills/ky-audit/references/layer-3-ui-antislop.md` (if installed), resolve `DURING` vs `AFTER` mode first, declare `Design Read` (`ENERGY <1-3> / RHYTHM <1-3> / MOTION <1-3>`), and enforce `C-1`–`C-5` and `R-01`–`R-40`.
 
 4. **Mandatory Final Delivery Gate:**
-   - Never close with *"Fixed and done."* Report exact build & E2E commands executed, 4-dimension scenario coverage, grep sync result, behavior-preservation & Zero-Error Runtime Gate status, clean-code/pruning & comment hygiene summary, and (if applicable) UI Design Read + PASS/FAIL evidence.
+   - Report: **Detected Architecture**, **Summary of Refactors**, **Removed Items**, **Fixed Bugs**, **Final Build & Test Results** (`typecheck`, `lint`, `unit/integration/e2e`, `full build`, `0` runtime errors), comment hygiene confirmation, and (if applicable) UI Design Read + PASS/FAIL evidence.

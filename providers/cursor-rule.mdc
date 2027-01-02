@@ -1,22 +1,23 @@
 ---
-description: Universal Strict Audit, Clean Code Refactoring, Dead-Asset Pruning, Comment Hygiene, and Conditional Anti-Slop UI Filter (ky-audit)
+description: Universal Architecture Mapping, Strict E2E Audit, Boundary-Safe Clean Code, 8-Vector Pruning, Comment Hygiene, and Conditional Anti-Slop UI Filter (ky-audit)
 globs: "**/*"
 alwaysApply: true
 ---
 
 # ky-audit Contract
 
-1. **Layer 1 — Build, Bug-Fix & Strict E2E Audit (Always Active):**
-   - Verify the build, but never declare "done" from static checks (`tsc`, `build`, `lint`, `check`) or happy-path mocks alone.
-   - Preserve existing functionality; identify and fix bugs at the root cause, then repeat full testing across (a) primary flow, (b) custom/legacy combinations, (c) edge/boundary/error cases, (d) real project-type execution until 0 known issues remain (`0` crashes, `0` unexpected console/`stderr` errors, `0` unexpected failure statuses).
-   - Run exhaustive repo-wide search after any schema, type, API, flag, config, symbol, or file change.
+1. **Layer 1 — Architecture Mapping, Full-Stack Gate & Bug-Fix Loop (Always Active):**
+   - Inspect the entire repository before any edit to map architecture/topology (monorepo, microservice, monolith, layered/clean/hexagonal, MVC/MVVM, event-driven, CLI/library, IPC/FFI), tech stack, entry points, build/package tools, configs, and boundaries.
+   - Run all detected-stack checks (`typecheck`, `lint`, `unit/integration/e2e`, `full build`); never declare "done" from static checks or mocks alone.
+   - Fix bugs without altering existing behavior or public contracts; repeat full verification until 0 known issues remain (`0` crashes, `0` unexpected `stderr`/console errors, `0` unexpected failure statuses).
 
-2. **Layer 2 — Clean Code, Dead-Asset Pruning & Comment Hygiene (On Code Edits):**
-   - Remove unnecessary complexity/duplication, dead code, unused imports/symbols, unused files, obsolete folders, and unused dependencies (`grep` before deleting, re-verify build + tests after).
-   - Remove AI-slop comments (decorative `====` banners, obvious restatements, step narration, empty labels, vague TODOs, signature echoes, emojis, `} // end if`); preserve concise (1–2 line) *why* comments. On comment-cleanup passes, never alter executable code.
+2. **Layer 2 — Boundary-Safe Clean Code, 8-Vector Pruning & Comment Hygiene (On Code Edits):**
+   - Refactor strictly within existing architectural boundaries and design patterns.
+   - Remove dead code, unused files, folders, and dependencies only after verifying zero references across static/dynamic imports, reflection, DI, routing tables, build scripts, CI/CD, and IPC/FFI; re-run Layer 1 checks after.
+   - Remove AI-slop comments; preserve concise (1–2 line) *why* comments. On comment-cleanup passes, never alter executable code.
 
 3. **Layer 3 — Anti-Slop UI/Web/Copy Filter (Conditional — UI/Copy Only):**
    - Do NOT apply to pure backend, CLI, data, infra, or test-only work.
    - For UI/copy tasks: resolve `DURING` vs `AFTER` mode, declare `Design Read` (`ENERGY / RHYTHM / MOTION` 1–3), ban em dashes (`—`) and fake stats, enforce working controls, WCAG AA contrast, empty/loading/error states, keyboard a11y, light/dark parity, and record live click-through verification.
 
-4. **Delivery Gate:** Close every task with exact build & test commands run, scenario coverage, pruning/refactor summary, and Zero-Error Runtime Gate evidence.
+4. **Delivery Gate:** Report Detected Architecture, Summary of Refactors, Removed Items, Fixed Bugs, and Final Build & Test Results.

@@ -1,37 +1,47 @@
 ---
-description: Layer 2 Clean Code, Dead-Asset Pruning & Anti-Slop Code Comment Hygiene reference — complexity reduction, dead code/file/folder/dependency removal with behavior-preservation gate, and comment hygiene rules.
+description: Layer 2 Clean Code Refactoring, 8-Vector Dead-Asset Pruning & Anti-Slop Code Comment Hygiene reference.
 metadata:
-  tags: [clean-code, refactoring, dead-code, pruning, dependencies, comments, hygiene, anti-slop]
+  tags: [clean-code, architecture, boundaries, refactoring, dead-code, pruning, dependencies, comments, hygiene, anti-slop]
 ---
 
-# Layer 2: Clean Code, Dead-Asset Pruning & Comment Hygiene
+# Layer 2: Clean Code, Boundary-Safe Pruning & Comment Hygiene
 
 Apply these rules whenever refactoring, editing, or cleaning code in any programming language.
 
 ---
 
-## 1. Clean Code Refactoring & Dead-Asset Pruning
+## 1. Boundary-Respecting Clean Code Refactoring
 
-### Clean Code Principles
+- **Respect Architectural Boundaries & Patterns:** Strictly honor the architecture mapped in Layer 1 (layered/clean/hexagonal dependency direction, MVC/MVVM separation, microservice contracts, event schemas, IPC/FFI boundaries). Never bypass layers or leak domain/infra concerns across boundaries for convenience.
 - **Eliminate Unnecessary Complexity:** Simplify convoluted control flow, flatten deep nesting with early returns, and remove speculative over-abstraction (wrappers/factories/interfaces with a single trivial implementation).
-- **Eliminate Duplication:** Extract shared helpers when identical logic is repeated, without coupling unrelated domains.
-- **Single-Purpose Units:** Keep functions and modules focused, readable, and consistent with the project's existing conventions.
-- **Preserve Existing Functionality:** Refactoring must never change observable behavior, public APIs, CLI flags, or error semantics unless explicitly requested.
-
-### Dead-Asset Pruning Targets
-Actively identify and remove:
-1. **Dead Code:** Unreachable branches, commented-out code blocks, obsolete feature flags, and unused functions/classes/types/variables/imports.
-2. **Unused Files & Folders:** Orphaned source files, stale backup/scratch files, unused assets/templates, and empty or obsolete directories.
-3. **Unused Dependencies:** Packages declared in `package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, etc. that are no longer imported or invoked anywhere (code, scripts, CI, or runtime plugins).
-
-### Behavior-Preservation Safety Gate (Mandatory Before & After Deletion)
-Never delete a symbol, file, folder, or dependency on a hunch:
-1. **Exhaustive Search Before Deletion:** Run repo-wide `grep`/`ripgrep` across source files, tests, build configs, package scripts, CI workflows, dynamic imports, and entrypoints to confirm zero active references.
-2. **Re-Verify After Deletion:** Run the project build and full Layer 1 verification suite after pruning to prove zero regressions and zero broken imports/scripts.
+- **Eliminate Duplication:** Extract shared helpers within the appropriate architectural layer without coupling unrelated domains.
+- **Preserve Existing Behavior:** Refactoring must never change observable behavior, public APIs, CLI flags, or error semantics unless explicitly requested.
 
 ---
 
-## 2. Anti-Slop Code Comment Hygiene
+## 2. Dead-Asset Pruning & 8-Vector Reference Safety Gate
+
+Actively identify and remove:
+1. **Dead Code:** Unreachable branches, commented-out code blocks, obsolete feature flags, and unused functions/classes/types/variables/imports.
+2. **Unused Files & Folders:** Orphaned source files, stale backup/scratch files, unused assets/templates, and empty or obsolete directories.
+3. **Unused Dependencies:** Packages declared in `package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, etc. that are no longer needed.
+
+### 8-Vector Reference Safety Gate (Mandatory Before & After Deletion)
+Never delete any code, file, folder, or dependency until you verify it is **not referenced** via any of these 8 vectors:
+1. **Static imports / exports** (including barrel re-exports and type-only imports)
+2. **Dynamic imports / lazy loading** (`import()`, `require()`, `importlib`, `dlopen`)
+3. **Reflection / metaprogramming / string-based lookups**
+4. **Dependency injection (DI) containers / decorators / service registries**
+5. **Routing tables / plugin manifests / command registries**
+6. **Build scripts / bundlers / codegen / config files**
+7. **CI/CD workflows / Dockerfiles / Makefiles**
+8. **Cross-language bridges** (IPC channels, FFI bindings, WASM exports)
+
+After deleting, **re-run all Layer 1 detected-stack checks** (`typecheck`, `lint`, tests, `full build`) to confirm zero regressions.
+
+---
+
+## 3. Anti-Slop Code Comment Hygiene
 
 **Scope Guardrail:** When performing a dedicated comment-cleanup pass, *only* modify comments—never alter executable code, identifiers, imports, formatting, indentation, or control flow.
 
